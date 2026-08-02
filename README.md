@@ -1,40 +1,48 @@
 # Laboratorio 2 — Teoría de la Computación
 
-Proyecto base en Java.
+Implementación del algoritmo **Shunting Yard**: convierte expresiones aritméticas
+infijas a notación postfija (RPN) y las evalúa.
+
+Operadores: `+` `-` `*` `/` y paréntesis.
 
 ## Requisitos
 
-JDK (no solo JRE). En Fedora:
+JDK 11 o superior. En Fedora:
 
 ```bash
 sudo dnf install java-25-openjdk-devel
 ```
 
-## Compilar y ejecutar
+## Ejecutar
+
+Forma corta (JDK 11+, sin compilar):
 
 ```bash
-make run
+java src/Main.java
 ```
 
-O manualmente:
+Forma clásica (compilar y luego correr):
 
 ```bash
-javac -d out src/Main.java
+javac -d out src/*.java
 java -cp out Main
 ```
 
-## Limpiar
+## Uso
 
-```bash
-make clean
+El programa muestra varios ejemplos y luego entra en modo interactivo:
+escribe una expresión por línea y presiona Enter. Línea vacía para salir.
+
+```
+3 + 4 * 2  ->  postfija: 3 4 2 * +  ->  resultado: 11.0
 ```
 
 ## Estructura
 
 ```
 .
-├── Makefile
 ├── README.md
 └── src/
-    └── Main.java
+    ├── Main.java          # ejemplos + modo interactivo
+    └── ShuntingYard.java  # tokenizar, aPostfija, evaluarPostfija
 ```
