@@ -30,11 +30,31 @@ java -cp out Main
 
 ## Uso
 
-El programa muestra varios ejemplos y luego entra en modo interactivo:
-escribe una expresión por línea y presiona Enter. Línea vacía para salir.
+Escribe una expresión por línea y presiona Enter. `Ctrl+C` para salir.
 
 ```
-3 + 4 * 2  ->  postfija: 3 4 2 * +  ->  resultado: 11.0
+Laboratorio 2 Teoría de la Computación
+
+Escribe una expresión:
+3 + 4 * 2
+Expresión: 3 + 4 * 2
+Postfija:  3 4 2 * +
+Resultado: 11
+
+(1 + 2) * (3 + 4)
+Expresión: (1 + 2) * (3 + 4)
+Postfija:  1 2 + 3 4 + *
+Resultado: 21
+```
+
+Los resultados enteros se muestran sin decimales; `10 / 4` da `2.5`.
+
+Errores manejados: paréntesis desbalanceados, carácter inválido,
+división entre cero y expresión mal formada.
+
+```
+5/0
+Error: Division entre cero
 ```
 
 ## Estructura
@@ -43,6 +63,16 @@ escribe una expresión por línea y presiona Enter. Línea vacía para salir.
 .
 ├── README.md
 └── src/
-    ├── Main.java          # ejemplos + modo interactivo
+    ├── Main.java          # lectura de expresiones y salida
     └── ShuntingYard.java  # tokenizar, aPostfija, evaluarPostfija
 ```
+
+## Cómo funciona
+
+1. **`tokenizar`** — separa la expresión en números (multidígito y decimales),
+   operadores y paréntesis.
+2. **`aPostfija`** — Shunting Yard: los números pasan directo a la salida y los
+   operadores se apilan, sacando primero los de precedencia mayor o igual
+   (todos son asociativos por la izquierda). Los paréntesis delimitan subexpresiones.
+3. **`evaluarPostfija`** — recorre la RPN con una pila: cada operador saca dos
+   operandos y apila el resultado.
