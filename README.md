@@ -1,40 +1,68 @@
 # Laboratorio 2 — Teoría de la Computación
 
-Proyecto base en Java.
+Cada ejercicio del laboratorio vive en su propia rama. Esta rama (`main`) solo
+contiene este README con la guía de navegación.
+
+## Organización
+
+| Rama | Ejercicio | Contenido |
+|------|-----------|-----------|
+| `main` | — | Este README |
+| `ejercicio3` | 3 | Shunting Yard para expresiones aritméticas (`+ - * /`) |
+| `ejercicio4` | 4 | Shunting Yard para expresiones regulares (`\| . * + ?`) |
+
+## Cómo ver un ejercicio
+
+```bash
+git checkout ejercicio3   # o ejercicio4
+```
+
+Cada rama trae su propio README con requisitos, instrucciones de ejecución y
+ejemplos de uso.
 
 ## Requisitos
 
-JDK (no solo JRE). En Fedora:
+JDK 11 o superior. En Fedora:
 
 ```bash
 sudo dnf install java-25-openjdk-devel
 ```
 
-## Compilar y ejecutar
+## Ejecutar
+
+Igual en las dos ramas, desde la raíz del proyecto:
 
 ```bash
-make run
+java src/Main.java
 ```
 
-O manualmente:
+`Ctrl+C` para salir.
 
-```bash
-javac -d out src/Main.java
-java -cp out Main
-```
+## Resumen de cada ejercicio
 
-## Limpiar
+### Ejercicio 3 — Expresiones aritméticas
 
-```bash
-make clean
-```
-
-## Estructura
+Convierte una expresión infija a postfija (RPN) y la evalúa.
+Operadores `+ - * /` y paréntesis.
 
 ```
-.
-├── Makefile
-├── README.md
-└── src/
-    └── Main.java
+Expresión: 3 + 4 * 2
+Postfija:  3 4 2 * +
+Resultado: 11
+```
+
+### Ejercicio 4 — Expresiones regulares
+
+Convierte una expresión regular a postfija y la describe leyendo la postfija
+de derecha a izquierda, un mensaje por símbolo. Operadores `|` (unión),
+`.` (concatenación, explícita o implícita), `*` (Kleene), `+`, `?` y paréntesis.
+
+```
+Expresión: (a|b)*abb
+Postfija:  ab|*a.b.b.
+Leyendo de derecha a izquierda:
+  i. Concatenación con
+  ii. b de
+  ...
+  x. a
 ```
