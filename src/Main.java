@@ -5,7 +5,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Laboratorio 2 Teoría de la Computación");
         System.out.println();
-        System.out.println("Escribe una expresión:");
+        System.out.println("Escribe una expresión regular:");
 
         Scanner sc = new Scanner(System.in);
         while (sc.hasNextLine()) {
@@ -19,12 +19,15 @@ public class Main {
 
     private static void mostrar(String expresion) {
         try {
-            List<String> postfija = ShuntingYard.aPostfija(expresion);
-            double resultado = ShuntingYard.evaluarPostfija(postfija);
+            List<String> postfija = RegexShuntingYard.aPostfija(expresion);
+            List<String> descripcion = RegexShuntingYard.describir(postfija);
 
             System.out.println("Expresión: " + expresion);
-            System.out.println("Postfija:  " + ShuntingYard.postfijaComoTexto(postfija));
-            System.out.println("Resultado: " + formatear(resultado));
+            System.out.println("Postfija:  " + RegexShuntingYard.postfijaComoTexto(postfija));
+            System.out.println("Leyendo de derecha a izquierda:");
+            for (int i = 0; i < descripcion.size(); i++) {
+                System.out.println("  " + romano(i + 1) + ". " + descripcion.get(i));
+            }
             System.out.println();
         } catch (RuntimeException e) {
             System.out.println("Error: " + e.getMessage());
@@ -32,10 +35,17 @@ public class Main {
         }
     }
 
-    private static String formatear(double valor) {
-        if (valor == Math.floor(valor) && !Double.isInfinite(valor)) {
-            return String.valueOf((long) valor);
+    private static String romano(int numero) {
+        int[] valores = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+        String[] simbolos = {"m", "cm", "d", "cd", "c", "xc", "l", "xl", "x", "ix", "v", "iv", "i"};
+
+        String resultado = "";
+        for (int i = 0; i < valores.length; i++) {
+            while (numero >= valores[i]) {
+                resultado += simbolos[i];
+                numero -= valores[i];
+            }
         }
-        return String.valueOf(valor);
+        return resultado;
     }
 }
