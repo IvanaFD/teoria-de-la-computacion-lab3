@@ -1,0 +1,8 @@
+# Laboratorio 3 - expresiones del enunciado
+# Las lineas vacias y las que empiezan con # se ignoran.
+# Convencion: E mayuscula = epsilon. El caracter ε tambien se acepta directamente.
+
+(a*|b*)+
+((E|a)|b*)*
+(a|b)*abb(a|b)*
+0?(1?)?0*
