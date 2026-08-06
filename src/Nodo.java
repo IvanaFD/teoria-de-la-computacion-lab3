@@ -1,9 +1,4 @@
-/**
- * Nodo del árbol sintáctico. Guarda el token que representa y sus hijos.
- * Hoja      -> símbolo del alfabeto (o ε), sin hijos.
- * Unario    -> operador *, + o ?, solo hijo izquierdo.
- * Binario   -> operador . o |, ambos hijos.
- */
+// Nodo del árbol sintáctico: hoja sin hijos, unario solo con izquierdo, binario con ambos.
 public class Nodo {
 
     private static int siguienteId = 1;
@@ -32,7 +27,7 @@ public class Nodo {
         return izquierdo != null && derecho == null;
     }
 
-    /** Copia profunda. La expansión de + duplica un subárbol y cada copia necesita ids propios. */
+    // Copia profunda: la expansión de + duplica el subárbol y las ramas deben ser independientes.
     public Nodo copia() {
         if (esHoja()) {
             return new Nodo(valor);

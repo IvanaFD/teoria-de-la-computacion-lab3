@@ -8,14 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.SwingUtilities;
 
-/**
- * Laboratorio 3 — Teoría de la Computación
- *
- * Lee un archivo con una expresión regular por línea y para cada una muestra:
- * infija -> tokens -> postfija (Shunting Yard del laboratorio 2) -> árbol sintáctico.
- *
- * Uso:  java src/Main.java [archivo] [--png]
- */
+// Laboratorio 3: infija -> tokens -> postfija -> árbol sintáctico, una línea del archivo por vez.
+// Uso: java src/Main.java [archivo] [--png]
 public class Main {
 
     private static final String SEPARADOR = "=".repeat(72);
@@ -77,7 +71,6 @@ public class Main {
         return expresiones;
     }
 
-    /** Ejecuta la cadena completa sobre una expresión e imprime cada paso. */
     private static Resultado procesar(int numero, String expresion) {
         System.out.println(SEPARADOR);
         System.out.println("Expresión " + numero + ": " + expresion);
@@ -119,7 +112,7 @@ public class Main {
         }
     }
 
-    /** El postorden del árbol sin expandir debe reproducir la postfija de entrada. */
+    // El postorden del árbol sin expandir debe reproducir la postfija de entrada.
     private static boolean coincide(List<String> postfija, Nodo directo) {
         StringBuilder esperado = new StringBuilder();
         for (String token : postfija) {

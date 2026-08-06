@@ -15,13 +15,8 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
-/**
- * Componente Swing que dibuja el árbol sintáctico.
- *
- * Posicionamiento: la profundidad del nodo define la coordenada Y; las hojas
- * ocupan columnas consecutivas de izquierda a derecha y cada nodo interno se
- * centra sobre sus hijos.
- */
+// Dibuja el árbol: la profundidad da la Y, las hojas ocupan columnas seguidas
+// y cada nodo interno se centra sobre sus hijos.
 public class VistaArbol extends JPanel {
 
     private static final int RADIO = 20;
@@ -141,7 +136,6 @@ public class VistaArbol extends JPanel {
         return nodo.esHoja() ? COLOR_HOJA : COLOR_OPERADOR;
     }
 
-    /** Renderiza el árbol fuera de pantalla y lo guarda como PNG. */
     public void guardarPng(File archivo) throws IOException {
         BufferedImage imagen = new BufferedImage(tamano.width, tamano.height, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = imagen.createGraphics();

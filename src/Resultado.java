@@ -1,6 +1,6 @@
 import java.util.List;
 
-/** Todo lo que se calcula para una línea del archivo de entrada. */
+// Lo que se calcula para una línea del archivo de entrada.
 public class Resultado {
 
     public final int numero;
@@ -20,7 +20,6 @@ public class Resultado {
         this.arbolExpandido = arbolExpandido;
     }
 
-    /** true si la expresión usa + o ?, es decir si la expansión cambia algo. */
     public boolean tieneExtensiones() {
         return tokens.contains("+") || tokens.contains("?");
     }

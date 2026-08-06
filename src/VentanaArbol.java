@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
-/** Ventana con el árbol dibujado y navegación entre las expresiones del archivo. */
+// Ventana con el árbol dibujado y navegación entre expresiones.
 public class VentanaArbol extends JFrame {
 
     private final List<Resultado> resultados;
