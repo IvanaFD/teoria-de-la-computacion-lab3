@@ -259,7 +259,10 @@ siguiente:
 
 | Rama | Contenido |
 |------|-----------|
-| `main` | README y PDF de los ejercicios 1 y 2 del laboratorio 2 |
+| `main` | **Este ejercicio** — árbol sintáctico (laboratorio 3) |
+| `ejercicio1-lab3` | Igual que `main`, se conserva con el nombre del ejercicio |
 | `ejercicio3-lab2` | Lab 2 — Shunting Yard para expresiones aritméticas |
 | `ejercicio4-lab2` | Lab 2 — Shunting Yard para expresiones regulares |
-| `ejercicio1-lab3` | **Este ejercicio** — árbol sintáctico |
+
+Las ramas `ejercicio3-lab2` y `ejercicio4-lab2` vienen del laboratorio anterior y se
+dejan solo como referencia consultable.
